@@ -1,11 +1,11 @@
 //import axios from "axios";
-//import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 // import { BASE_URL } from "../utils/constants";
 // import { removeUser } from "../utils/userSlice";
 
 const NavBar = () => {
- // const user = useSelector((store) => store.user);
+const user = useSelector((store) => store.user);
 //   const dispatch = useDispatch();
 //   const navigate = useNavigate();
 
@@ -27,7 +27,7 @@ const NavBar = () => {
           👩‍💻 DevTinder
         </Link>
       </div>
-      {/* {user && (
+      {user && (
         <div className="flex-none gap-2">
           <div className="form-control">Welcome, {user.firstName}</div>
           <div className="dropdown dropdown-end mx-5 flex">
@@ -37,7 +37,7 @@ const NavBar = () => {
               className="btn btn-ghost btn-circle avatar"
             >
               <div className="w-10 rounded-full">
-                <img alt="user photo" src={user.photoUrl} />
+                <img alt="user photo" src={user.profilePicture} />
               </div>
             </div>
             <ul
@@ -66,7 +66,7 @@ const NavBar = () => {
             </ul>
           </div>
         </div>
-      )} */}
+      )}
     </div>
   );
 };

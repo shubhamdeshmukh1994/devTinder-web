@@ -1,15 +1,24 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
-
+import { BrowserRouter as Router, Routes, Route, BrowserRouter } from "react-router-dom";
+import './index.css';
+import Body from "./components/Body";
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-      <h1>Welcome to DevTinder</h1>
+    <BrowserRouter basename='/'>
+      <Body />
+      <Routes>
+        <Route path="/" element={<h1>Home</h1>} />
+        <Route path="/login" element={<h1>Login</h1>} />
+        <Route path="/profile" element={<h1>Profile</h1>} />
+        {/* <Route path="/profile" element={<h1>Profile</h1>} />
+        <Route path="/connections" element={<h1>Connections</h1>} />
+        <Route path="/requests" element={<h1>Requests</h1>} /> */}
+      </Routes>
+    </BrowserRouter>
+     
     </>
   )
 }

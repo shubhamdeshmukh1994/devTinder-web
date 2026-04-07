@@ -1,23 +1,24 @@
-//import axios from "axios";
+import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-// import { BASE_URL } from "../utils/constants";
-// import { removeUser } from "../utils/userSlice";
+import { BASE_URL } from "../utils/constants";
+import { removeUser } from "../utils/userSlice";
 
 const NavBar = () => {
 const user = useSelector((store) => store.user);
-//   const dispatch = useDispatch();
-//   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleLogout = async () => {
-    // try {
-    //   await axios.post(BASE_URL + "/logout", {}, { withCredentials: true });
-    //   dispatch(removeUser());
-    //   return navigate("/login");
-    // } catch (err) {
-    //   // Error logic maybe redirect to error page
-    //   console.log(err);
-    // }
+    try {
+      if(!user) return;
+      await axios.post(BASE_URL + "/users/logout", {}, { withCredentials: true });
+      dispatch(removeUser());
+      return navigate("/login");
+    } catch (err) {
+      // Error logic maybe redirect to error page
+      console.log(err);
+    }
   };
 
   return (

@@ -25,11 +25,11 @@ const Login  = () => {
             },
             { withCredentials: true }
         );
-        dispatch(addUser(res.data));
+        dispatch(addUser(res.data.user));
         return navigate("/");
         } catch (err) {
             console.log(err);
-            setError(err?.response?.data?.message || err.message);
+            setError(err?.response?.data || err.message);
         }
     }
 

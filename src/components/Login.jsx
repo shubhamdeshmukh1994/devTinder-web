@@ -11,6 +11,8 @@ const Login  = () => {
     const [password, setPassword] = useState("");
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
+    const [gender, setGender] = useState("");
+    const [age, setAge] = useState("");
     const [isLoginForm, setIsLoginForm] = useState(true);
     const [error, setError] = useState("");
     const navigate = useNavigate();
@@ -25,7 +27,7 @@ const Login  = () => {
             },
             { withCredentials: true }
         );
-        dispatch(addUser(res.data.user));
+        dispatch(addUser(res.data));
         return navigate("/");
         } catch (err) {
             console.log(err);
@@ -34,12 +36,12 @@ const Login  = () => {
     }
 
     const handleSignUp = async () => {
-        // try {
-        //     await axios.post(BASE_URL + "/signup", { emailId, password, firstName, lastName }, { withCredentials: true });
-        //     return navigate("/");
-        // } catch (err) {
-        //     setError(err.response.data.message);
-        // }
+        try {
+            await axios.post(BASE_URL + "/users/signup", { emailId, password, firstName, lastName, gender, age}, { withCredentials: true });
+            return navigate("/login");
+        } catch (err) {
+            setError(err.response.data.message);
+        }
     }   
 
     return (
@@ -74,6 +76,28 @@ const Login  = () => {
                             onChange={(e) => setLastName(e.target.value)}
                         />
                         </label>
+                         <label className="form-control w-full max-w-xs my-2">
+                         <div className="label">
+                            <span className="label-text">Gender</span>
+                        </div>
+                        <input
+                            type="text"
+                            value={gender}
+                            className="input input-bordered w-full max-w-xs"
+                            onChange={(e) => setGender(e.target.value)}
+                        />
+                        </label>
+                        <label className="form-control w-full max-w-xs my-2">
+                        <div className="label">
+                            <span className="label-text">Age</span>
+                        </div>
+                        <input
+                            type="number"
+                            value={age}
+                            className="input input-bordered w-full max-w-xs"
+                            onChange={(e) => setAge(e.target.value)}
+                        />
+                        </label>
                     </>
                     )}
                     <label className="form-control w-full max-w-xs my-2">
@@ -97,6 +121,7 @@ const Login  = () => {
                         className="input input-bordered w-full max-w-xs"
                         onChange={(e) => setPassword(e.target.value)}
                     />
+                   
                     </label>
                 </div>
                 <p className="text-red-500">{error}</p>

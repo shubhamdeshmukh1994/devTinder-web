@@ -10,9 +10,9 @@ const Body  = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const userData = useSelector((store) => store.user);
+   
     const fetchUser = async () => {
-        if(!userData) return;
-        console.log("fetching user data in body");
+        if(userData) return;
         try {
             const res = await axios.get(BASE_URL + "/profile/view", { 
                 withCredentials: true 
@@ -21,7 +21,9 @@ const Body  = () => {
             dispatch(addUser(res.data.user));
         } catch (err) {
             console.log(err);
-            navigate("/login");
+            if (err.status === 401) {
+                navigate("/login");
+            }
         }
     };
     useEffect(() => {
@@ -29,16 +31,11 @@ const Body  = () => {
     } , []);
     
     return (
-        <>
-        <div>
-             <NavBar />
-             <Outlet />
-             <Footer />
+         <div>
+            <NavBar />
+            <Outlet />
+            <Footer />
         </div>
-        <div className="w-full h-screen flex items-center justify-center">
-            <h1 className="text-4xl font-bold">Welcome to DevTinder</h1>
-        </div>
-        </>
     )
 }
 

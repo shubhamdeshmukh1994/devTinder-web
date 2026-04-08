@@ -37,8 +37,9 @@ const Login  = () => {
 
     const handleSignUp = async () => {
         try {
-            await axios.post(BASE_URL + "/users/signup", { emailId, password, firstName, lastName, gender, age}, { withCredentials: true });
-            return navigate("/login");
+            const res = await axios.post(BASE_URL + "/users/signup", { emailId, password, firstName, lastName, gender, age}, { withCredentials: true });
+            dispatch(addUser(res.data.data));
+            return navigate("/profile");
         } catch (err) {
             setError(err.response.data.message);
         }

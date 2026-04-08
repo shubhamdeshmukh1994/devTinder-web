@@ -9,11 +9,10 @@ const UserCard = ({ user }) => {
 
   const handleSendRequest = async (status, userId) => {
     try {
-      console.log(status, userId);
       const res = await axios.post(
         BASE_URL + "/connection/send-request/" + status + "/" + userId,
         {},
-        { withCredentials: true },
+        { withCredentials: true }
       );
       dispatch(removeUserFromFeed(userId));
     } catch (err) {}
@@ -21,36 +20,28 @@ const UserCard = ({ user }) => {
 
   return (
     <div className="card bg-base-300 w-96 shadow-xl">
-      {user.map((userData) => {
-        const { _id, firstName, lastName, profilePicture, age, gender, about } =
-          userData;
-        return (
-          <div key={_id}>
-            <figure>
-              <img src={profilePicture} alt="photo" />
-            </figure>
-            <div className="card-body">
-              <h2 className="card-title">{firstName + " " + lastName}</h2>
-              {age && gender && <p>{age + ", " + gender}</p>}
-              <p>{about}</p>
-              <div className="card-actions justify-center my-4">
-                <button
-                  className="btn btn-primary"
-                  onClick={() => handleSendRequest("ignored", _id)}
-                >
-                  Ignore
-                </button>
-                <button
-                  className="btn btn-secondary"
-                  onClick={() => handleSendRequest("interested", _id)}
-                >
-                  Interested
-                </button>
-              </div>
-            </div>
-          </div>
-        );
-      })}
+      <figure>
+        <img src={user.photoUrl} alt="photo" />
+      </figure>
+      <div className="card-body">
+        <h2 className="card-title">{firstName + " " + lastName}</h2>
+        {age && gender && <p>{age + ", " + gender}</p>}
+        <p>{about}</p>
+        <div className="card-actions justify-center my-4">
+          <button
+            className="btn btn-primary"
+            onClick={() => handleSendRequest("ignored", _id)}
+          >
+            Ignore
+          </button>
+          <button
+            className="btn btn-secondary"
+            onClick={() => handleSendRequest("interested", _id)}
+          >
+            Interested
+          </button>
+        </div>
+      </div>
     </div>
   );
 };

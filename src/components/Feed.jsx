@@ -19,7 +19,6 @@ const Feed = () => {
       const res = await axios.get(BASE_URL + "/users/feed", {
         withCredentials: true,
       });
-      console.log("data addFeed",addFeed.data)
       dispatch(addFeed(res?.data?.data));
     } catch (err) {
       console.error(err);
@@ -31,8 +30,6 @@ const Feed = () => {
   useEffect(() => {
     getFeed();
   }, []);
-
-  console.log("feed", feed);
 
   if (loading) return <h1 className="flex justify-center my-10">Loading...</h1>;
   if (!feed || feed.length <= 0)

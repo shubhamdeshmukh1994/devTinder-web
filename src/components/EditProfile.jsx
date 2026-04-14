@@ -6,7 +6,6 @@ import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
 
 const EditProfile = ({ user }) => {
-    console.log("user",user)
   const [firstName, setFirstName] = useState(user.firstName);
   const [lastName, setLastName] = useState(user.lastName);
   const [profilePicture, setProfilePicture] = useState(user.profilePicture);
@@ -27,7 +26,6 @@ const EditProfile = ({ user }) => {
     }
 
     try {
-        console.log(gender)
         const validGenders = ["male", "female", "other"];
         if (gender && !validGenders.includes(gender)) {
         setError("Gender must be male, female, or other.");

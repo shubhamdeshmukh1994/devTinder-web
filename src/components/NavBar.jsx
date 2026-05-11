@@ -12,7 +12,7 @@ const user = useSelector((store) => store.user);
   const handleLogout = async () => {
     try {
       if(!user) return;
-      await axios.post(BASE_URL + "/users/logout", {}, { withCredentials: true });
+      await axios.post(BASE_URL + "/users/logout/" + user.id, {}, { withCredentials: true });
       dispatch(removeUser());
       return navigate("/login");
     } catch (err) {

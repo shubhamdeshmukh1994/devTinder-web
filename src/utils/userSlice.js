@@ -5,7 +5,11 @@ const userSlice = createSlice({
   initialState: null,
   reducers: {
     addUser: (state, action) => {
-        return action.payload;
+        // login returns `id`, profile returns `_id`; keep both
+        const user = action.payload;
+        if (!user) return user;
+        const id = user._id || user.id;
+        return { ...user, _id: id, id };
     },
     removeUser: () => null,
   },
